@@ -7,4 +7,5 @@ _settings = get_settings()
 
 
 
-print(_settings.APP_NAME)
+print(_settings.APP_NAME + ' - ' + _settings.APP_NAME_FULL)
+print('Version: ' + _settings.SERVER_VERSION)
