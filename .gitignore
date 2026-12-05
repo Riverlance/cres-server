@@ -1,0 +1,26 @@
+# VS code user-specific files
+*.suo
+*.user
+*.sln.docstates
+.vs/
+.vscode/
+
+# VS code extensions
+.favorites.json
+
+# Python
+*.pyc
+__pycache__/
+venv/
+.env
+
+# Database
+*.sqlite3
+
+# Output
+output/*
+!output/
+!output/.gitkeep
+
+# Logging
+*.log
