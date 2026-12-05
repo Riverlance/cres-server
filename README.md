@@ -1,24 +1,24 @@
 # cres-server
 
-## Initializing
+## Inicialização
 
-Update system:
+Atualize o sistema:
 $ sudo apt update
 
-Install Python 3.14:
+Instale o Python 3.14:
 $ sudo apt install -y python3.14 python3.14-venv
 
-Create virtual environment:
+Crie um ambiente virtual:
 $ python3.14 -m venv venv
 
-  Or activate virtual environment:
+  Ou ative o ambiente virtual se já estiver criado:
   $ source venv/bin/activate
 
-  If you need, deactivate virtual environment:
+  Se precisar, desative o ambiente virtual:
   $ deactivate
 
-Activate virtual environment:
+Ative o ambiente virtual:
 $ source venv/bin/activate
 
-Install dependencies:
+Instale as dependências:
 $ pip install -r requirements.txt
