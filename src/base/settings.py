@@ -1,4 +1,6 @@
 from functools import lru_cache
+from pathlib import Path
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -26,6 +28,27 @@ class Settings(BaseSettings):
   HTTP_TIMEOUT_SECONDS     : int = 60
   HTTP_RETRY_ATTEMPTS      : int = 3
   HTTP_RETRY_DELAY_SECONDS : float = .5
+
+  # Paths required by logging
+  PATH_ROOT : str | None = None
+  PATH_SRC  : str | None = None
+  PATH_LOG  : str | None = None
+
+  # Logging
+  LOG_ROOT_TERMINAL         : bool = True
+  LOG_ROOT_INCLUDE_EXTERNAL : bool = False
+  LOG_FILEHANDLER           : bool = True
+  LOG_DATESUBFOLDERS        : bool = True
+  LOG_FILEMAXBYTES          : int = 1_073_741_824
+
+
+
+  @model_validator(mode = 'after')
+  def _prepare_paths(self):
+    self.PATH_ROOT = self.PATH_ROOT or str(Path(__file__).resolve().parents[2])
+    self.PATH_SRC  = self.PATH_SRC or str(Path(self.PATH_ROOT) / 'src')
+    self.PATH_LOG  = self.PATH_LOG or str(Path(self.PATH_ROOT) / 'log')
+    return self
 
 
 

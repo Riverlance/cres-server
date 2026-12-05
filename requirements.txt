@@ -9,5 +9,8 @@ psycopg[binary]>=3.3
 alembic
 python-dotenv
 
+# Logging
+rich==14.3.3
+
 # Tests
 pytest
