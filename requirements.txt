@@ -4,6 +4,7 @@ uvicorn[standard]
 
 # Data and migrations
 pydantic>=2.14
+pydantic-settings
 psycopg[binary]>=3.3
 alembic
 python-dotenv
