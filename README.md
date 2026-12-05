@@ -1,24 +1,50 @@
 # cres-server
 
+* O procedimento abaixo considera que você esteja na pasta raiz do projeto (onde se encontra o README.md).
+
+
+
 ## Inicialização
 
 Atualize o sistema:
-$ sudo apt update
+```bash
+sudo apt update
+```
 
-Instale o Python 3.14:
-$ sudo apt install -y python3.14 python3.14-venv
+Instale o Python 3.14, caso ainda não esteja instalado:
+```bash
+sudo apt install -y python3.14 python3.14-venv
+```
+
+
+
+## Ambiente virtual
 
 Crie um ambiente virtual:
-$ python3.14 -m venv venv
+```bash
+python3.14 -m venv venv
+```
 
   Ou ative o ambiente virtual se já estiver criado:
-  $ source venv/bin/activate
+  ```bash
+  source venv/bin/activate
+  ```
 
   Se precisar, desative o ambiente virtual:
-  $ deactivate
+  ```bash
+  deactivate
+  ```
 
 Ative o ambiente virtual:
-$ source venv/bin/activate
+```bash
+source venv/bin/activate
+```
 
-Instale as dependências:
-$ pip install -r requirements.txt
+
+
+## Dependências
+
+Certifique-se de instalar as dependências:
+```bash
+pip install -r requirements.txt
+```
