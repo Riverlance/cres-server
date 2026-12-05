@@ -204,14 +204,14 @@ def _configure_root_logger():
 
   base_log_path = _get_base_log_path()
   filter_project = _ProjectPathFilter(
-    source_root      = _settings.PATH_SRC or _settings.PATH_ROOT,
+    source_root      = _settings.PATH_ROOT or _settings.PATH_SRC,
     include_external = _settings.LOG_ROOT_INCLUDE_EXTERNAL,
   )
 
   if _settings.LOG_FILEHANDLER:
     logger.addHandler(
       _new_file_handler(
-        path    = os.path.join(base_log_path, _settings.APP_NAME),
+        path    = os.path.join(base_log_path, 'main'),
         name    = _HANDLER_RAG_FILE,
         filters = [ filter_project ],
       )
