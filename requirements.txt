@@ -1,0 +1,12 @@
+# API
+fastapi
+uvicorn[standard]
+
+# Data and migrations
+pydantic>=2.14
+psycopg[binary]>=3.3
+alembic
+python-dotenv
+
+# Tests
+pytest
