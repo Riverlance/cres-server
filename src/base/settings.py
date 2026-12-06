@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from urllib.parse import quote
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -23,6 +24,21 @@ class Settings(BaseSettings):
   SERVER_VERSION       : str = '0.0.1'
   TIME_ZONE            : str = 'America/Sao_Paulo'
   BACKEND_CORS_ORIGINS : str = 'http://localhost:3000'
+
+  # Database
+  DB_SCHEME   : str = 'postgresql'
+  DB_HOST     : str = '127.0.0.1'
+  DB_PORT     : int = 5432
+  DB_NAME     : str = 'cres'
+  DB_USER     : str = 'postgres'
+  DB_PASSWORD : str = 'postgres'
+
+  @property
+  def DB_URL(self) -> str:
+    user = quote(self.DB_USER, safe='')
+    password = quote(self.DB_PASSWORD, safe='')
+    database = quote(self.DB_NAME, safe='')
+    return f'{self.DB_SCHEME}://{user}:{password}@{self.DB_HOST}:{self.DB_PORT}/{database}'
 
   # HTTP
   HTTP_TIMEOUT_SECONDS     : int = 60
