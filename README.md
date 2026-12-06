@@ -10,6 +10,9 @@
 
 Duplique o arquivo `.default.env` e renomeie para `.env`. Esse arquivo possui as configurações do projeto.
 
+>[!caution]
+  Certifique-se de preencher toda a configuração, principalmente relacionadas ao banco de dados, antes de prosseguir. Ao iniciar a aplicação, o banco de dados é criado em caso de não existir.
+
 ### Pacotes
 
 Atualize a lista de pacotes:
