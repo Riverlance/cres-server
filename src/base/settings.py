@@ -26,7 +26,6 @@ class Settings(BaseSettings):
   BACKEND_CORS_ORIGINS : str = 'http://localhost:3000'
 
   # Database
-  DB_SCHEME   : str = 'postgresql'
   DB_HOST     : str = '127.0.0.1'
   DB_PORT     : int = 5432
   DB_NAME     : str = 'cres'
@@ -38,7 +37,7 @@ class Settings(BaseSettings):
     user = quote(self.DB_USER, safe='')
     password = quote(self.DB_PASSWORD, safe='')
     database = quote(self.DB_NAME, safe='')
-    return f'{self.DB_SCHEME}://{user}:{password}@{self.DB_HOST}:{self.DB_PORT}/{database}'
+    return f'postgresql://{user}:{password}@{self.DB_HOST}:{self.DB_PORT}/{database}'
 
   # HTTP
   HTTP_TIMEOUT_SECONDS     : int = 60
