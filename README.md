@@ -7,11 +7,13 @@
 ## Inicialização
 
 Atualize o sistema:
+
 ```bash
 sudo apt update
 ```
 
 Instale o Python 3.14, caso ainda não esteja instalado:
+
 ```bash
 sudo apt install -y python3.14 python3.14-venv
 ```
@@ -20,22 +22,26 @@ sudo apt install -y python3.14 python3.14-venv
 
 ## Ambiente virtual
 
-Crie um ambiente virtual:
+### Crie um ambiente virtual
+
 ```bash
 python3.14 -m venv venv
 ```
 
-  Ou ative o ambiente virtual se já estiver criado:
-  ```bash
-  source venv/bin/activate
-  ```
+Ou ative o ambiente virtual se já estiver criado:
 
-  Se precisar, desative o ambiente virtual:
-  ```bash
-  deactivate
-  ```
+```bash
+source venv/bin/activate
+```
 
-Ative o ambiente virtual:
+Se precisar, desative o ambiente virtual:
+
+```bash
+deactivate
+```
+
+### Ative o ambiente virtual
+
 ```bash
 source venv/bin/activate
 ```
@@ -45,6 +51,7 @@ source venv/bin/activate
 ## Dependências
 
 Certifique-se de instalar as dependências:
+
 ```bash
 pip install -r requirements.txt
 ```
