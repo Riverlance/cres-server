@@ -32,12 +32,19 @@ class Settings(BaseSettings):
   DB_USER     : str = 'postgres'
   DB_PASSWORD : str = 'postgres'
 
-  @property
-  def DB_URL(self) -> str:
+  def _build_db_url(self, dialect: str) -> str:
     user = quote(self.DB_USER, safe='')
     password = quote(self.DB_PASSWORD, safe='')
     database = quote(self.DB_NAME, safe='')
-    return f'postgresql://{user}:{password}@{self.DB_HOST}:{self.DB_PORT}/{database}'
+    return f'{dialect}://{user}:{password}@{self.DB_HOST}:{self.DB_PORT}/{database}'
+
+  @property
+  def DB_URL(self) -> str:
+    return self._build_db_url('postgresql')
+
+  @property
+  def DB_MIGRATION_URL(self) -> str:
+    return self._build_db_url('postgresql+psycopg')
 
   # HTTP
   HTTP_TIMEOUT_SECONDS     : int = 60
