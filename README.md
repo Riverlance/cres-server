@@ -8,7 +8,7 @@
 
 ### .env
 
-Duplique o arquivo `.default.env` e renomeie para `.env`. Esse arquivo possui as configurações do projeto.
+Duplique o arquivo `.default.dev.env` (desenvolvimento local) ou `.default.prod.env` (produção), e renomeie para `.env`. Esse arquivo possui as configurações do projeto com padrões dedicados para cada caso.
 
 >[!caution]
   Certifique-se de preencher toda a configuração, principalmente as opções do banco de dados, antes de prosseguir. Ao iniciar a API, o banco de dados é criado caso não exista.
