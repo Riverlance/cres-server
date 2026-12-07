@@ -2,6 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from psycopg_pool import AsyncConnectionPool
 
 from src.base.logging import get_logger
@@ -19,6 +20,12 @@ _log      = get_logger()
 
 _log.info(_settings.APP_NAME + ' - ' + _settings.APP_NAME_FULL)
 _log.debug('Version: ' + _settings.SERVER_VERSION)
+
+
+
+def _resolve_cors_origins(raw_origins: str) -> list[str]:
+  origins = [ origin.strip().rstrip('/') for origin in raw_origins.split(',') if origin.strip() ]
+  return origins or [ 'http://localhost:3000' ]
 
 
 
@@ -54,4 +61,12 @@ app = FastAPI(
   title    = _settings.APP_NAME_FULL,
   version  = _settings.SERVER_VERSION,
   lifespan = lifespan,
+)
+
+app.add_middleware(
+  CORSMiddleware,
+  allow_origins     = _resolve_cors_origins(_settings.BACKEND_CORS_ORIGINS),
+  allow_credentials = False,
+  allow_methods     = [ 'GET' ],
+  allow_headers     = [ 'Accept', 'Content-Type' ],
 )
