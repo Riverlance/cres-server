@@ -14,4 +14,4 @@ rich==14.3.3
 
 # Tests
 pytest
-httpx
+httpx2>=2.0.0

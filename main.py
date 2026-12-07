@@ -9,6 +9,7 @@ from src.base.logging import get_logger
 from src.base.settings import get_settings
 from src.script.ensure_database import ensure_database
 from src.script.initialize_database import initialize_database
+from src.system.api._router import api_router
 
 
 
@@ -70,3 +71,5 @@ app.add_middleware(
   allow_methods     = [ 'GET' ],
   allow_headers     = [ 'Accept', 'Content-Type' ],
 )
+
+app.include_router(api_router)
