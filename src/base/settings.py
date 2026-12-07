@@ -26,25 +26,31 @@ class Settings(BaseSettings):
   BACKEND_CORS_ORIGINS : str = 'http://localhost:3000'
 
   # Database
-  DB_HOST     : str = '127.0.0.1'
-  DB_PORT     : int = 5432
-  DB_NAME     : str = 'cres'
-  DB_USER     : str = 'postgres'
-  DB_PASSWORD : str = 'postgres'
+  DB_HOST           : str = '127.0.0.1'
+  DB_PORT           : int = 5432
+  DB_NAME           : str = 'cres'
+  DB_USER           : str = 'postgres'
+  DB_PASSWORD       : str = 'postgres'
+  DB_ADMIN_USER     : str = 'postgres'
+  DB_ADMIN_PASSWORD : str = 'postgres'
 
-  def _build_db_url(self, dialect: str) -> str:
-    user = quote(self.DB_USER, safe='')
-    password = quote(self.DB_PASSWORD, safe='')
+  def _build_db_url(self, dialect: str, user: str, password: str) -> str:
+    user = quote(user, safe='')
+    password = quote(password, safe='')
     database = quote(self.DB_NAME, safe='')
     return f'{dialect}://{user}:{password}@{self.DB_HOST}:{self.DB_PORT}/{database}'
 
   @property
   def DB_URL(self) -> str:
-    return self._build_db_url('postgresql')
+    return self._build_db_url('postgresql', self.DB_USER, self.DB_PASSWORD)  # Using regular user account
 
   @property
-  def DB_MIGRATION_URL(self) -> str:
-    return self._build_db_url('postgresql+psycopg')
+  def DB_ADMIN_MIGRATION_URL(self) -> str:
+    return self._build_db_url('postgresql+psycopg', self.DB_ADMIN_USER, self.DB_ADMIN_PASSWORD)  # Using Admin account
+
+  @property
+  def DB_ADMIN_URL(self) -> str:
+    return self._build_db_url('postgresql', self.DB_ADMIN_USER, self.DB_ADMIN_PASSWORD)  # Using Admin account
 
   # HTTP
   HTTP_TIMEOUT_SECONDS     : int = 60

@@ -12,7 +12,7 @@ def ensure_database() -> None:
 
   maintenance_settings = settings.model_copy(update = { 'DB_NAME': 'postgres' })
 
-  with connect(maintenance_settings.DB_URL, autocommit = True) as connection:
+  with connect(maintenance_settings.DB_ADMIN_URL, autocommit = True) as connection:
     exists = connection.execute(
       'SELECT 1 FROM pg_database WHERE datname = %s',
       ( settings.DB_NAME, ),

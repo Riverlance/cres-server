@@ -7,7 +7,7 @@ from src.base.settings import get_settings
 
 config = context.config
 settings = get_settings()
-config.set_main_option('sqlalchemy.url', settings.DB_MIGRATION_URL.replace('%', '%%'))
+config.set_main_option('sqlalchemy.url', settings.DB_ADMIN_MIGRATION_URL.replace('%', '%%'))
 
 target_metadata = None
 

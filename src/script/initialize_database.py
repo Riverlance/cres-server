@@ -26,7 +26,7 @@ def apply_migrations() -> None:
   revisions = ScriptDirectory.from_config(config).get_heads()
   settings = get_settings()
 
-  with connect(settings.DB_URL, autocommit = True) as lock_connection:
+  with connect(settings.DB_ADMIN_URL, autocommit = True) as lock_connection:
     if not revisions:
       _log.info('No Alembic revisions found; database migrations skipped.')
       return
