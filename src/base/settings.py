@@ -33,6 +33,8 @@ class Settings(BaseSettings):
   DB_PASSWORD       : str = 'postgres'
   DB_ADMIN_USER     : str = 'postgres'
   DB_ADMIN_PASSWORD : str = 'postgres'
+  DB_POOL_MIN_SIZE  : int = 1
+  DB_POOL_MAX_SIZE  : int = 5
 
   def _build_db_url(self, dialect: str, user: str, password: str) -> str:
     user = quote(user, safe='')
@@ -76,6 +78,21 @@ class Settings(BaseSettings):
     self.PATH_ROOT = self.PATH_ROOT or str(Path(__file__).resolve().parents[2])
     self.PATH_SRC  = self.PATH_SRC or str(Path(self.PATH_ROOT) / 'src')
     self.PATH_LOG  = self.PATH_LOG or str(Path(self.PATH_ROOT) / 'log')
+    return self
+
+
+
+  @model_validator(mode = 'after')
+  def _validate_database_pool(self):
+    if self.DB_POOL_MIN_SIZE < 0:
+      raise ValueError('DB_POOL_MIN_SIZE must be zero or greater')
+
+    if self.DB_POOL_MAX_SIZE < 1:
+      raise ValueError('DB_POOL_MAX_SIZE must be at least 1')
+
+    if self.DB_POOL_MIN_SIZE > self.DB_POOL_MAX_SIZE:
+      raise ValueError('DB_POOL_MIN_SIZE must not exceed DB_POOL_MAX_SIZE')
+
     return self
 
 

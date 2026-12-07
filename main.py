@@ -27,7 +27,12 @@ async def lifespan(app: FastAPI):
   await asyncio.to_thread(ensure_database)
   await asyncio.to_thread(initialize_database)
 
-  pool = AsyncConnectionPool(conninfo = _settings.DB_URL, open = False)
+  pool = AsyncConnectionPool(
+    conninfo = _settings.DB_URL,
+    min_size = _settings.DB_POOL_MIN_SIZE,
+    max_size = _settings.DB_POOL_MAX_SIZE,
+    open     = False,
+  )
 
   try:
     await pool.open(wait = True)
