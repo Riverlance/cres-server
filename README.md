@@ -8,7 +8,7 @@
 
 ### .env
 
-Duplique o arquivo `.default.dev.env` (desenvolvimento local) ou `.default.prod.env` (produção), e renomeie para `.env`. Esse arquivo possui as configurações do projeto com padrões dedicados para cada caso.
+Duplique o arquivo `.default.dev.env` (desenvolvimento local) ou `.default.prod.env` (produção), e renomeie-o para `.env`. Esse arquivo possui as configurações do projeto com padrões dedicados para cada caso.
 
 >[!caution]
   Certifique-se de preencher toda a configuração, principalmente as opções do banco de dados, antes de prosseguir. Ao iniciar a API, o banco de dados é criado caso não exista.
@@ -66,7 +66,7 @@ Ver Cluster Port Status Owner    Data directory              Log file
 
 Na saída de `pg_lsclusters`, procure a coluna da versão (`Ver`) `19`, confirme que o status (`Status`) é `online` e a porta (`Port`) é `5432`.
 
-Por padrão, o projeto se conecta por TCP usando `DB_HOST=127.0.0.1` e as credenciais `postgres` / `postgres`. Vamos definir a senha do usuário `postgres` para corresponder a `DB_PASSWORD` que está no arquivo `.env` (duplicado a partir de `.default.env`). Ao executar o comando abaixo, aparecerá algo como `postgres=# `:
+Por padrão, o projeto se conecta por TCP usando `DB_HOST=127.0.0.1` e as credenciais `postgres` / `postgres`. Vamos definir a senha do usuário `postgres` para corresponder a `DB_PASSWORD` que está no arquivo `.env` (duplicado a partir de `.default.dev.env` ou `.default.prod.env`). Ao executar o comando abaixo, aparecerá algo como `postgres=# `:
 
 ```bash
 sudo -u postgres psql
@@ -139,11 +139,11 @@ Inicie o FastAPI:
 * Em desenvolvimento:
 
 ```bash
-uvicorn main:app --reload
+uvicorn main:app --env-file .env --reload
 ```
 
 * Ou em produção:
 
 ```bash
-uvicorn main:app
+uvicorn main:app --env-file .env
 ```
