@@ -2,6 +2,7 @@ import asyncio
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from psycopg_pool import AsyncConnectionPool
 
 from src.base.logging import get_logger
 from src.base.settings import get_settings
@@ -25,7 +26,22 @@ _log.debug('Version: ' + _settings.SERVER_VERSION)
 async def lifespan(app: FastAPI):
   await asyncio.to_thread(ensure_database)
   await asyncio.to_thread(initialize_database)
-  yield
+
+  pool = AsyncConnectionPool(conninfo = _settings.DB_URL, open = False)
+
+  try:
+    await pool.open(wait = True)
+
+    async with pool.connection() as connection:
+      result = await connection.execute('SELECT 1')
+      await result.fetchone()
+
+    app.state.db_pool = pool
+    _log.info('Database connection pool opened and checked.')
+    yield
+  finally:
+    await pool.close()
+    _log.info('Database connection pool closed.')
 
 
 
