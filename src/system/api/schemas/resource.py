@@ -19,3 +19,24 @@ class ResourceResponse(BaseModel):
       raise ValueError('age_range minimum must not exceed maximum')
 
     return value
+
+
+
+class ResourceListResponse(BaseModel):
+  items: list[ResourceResponse]
+  total: int
+  page: int
+  page_size: int
+  total_pages: int
+
+
+
+class ResourceAgeRangeBounds(BaseModel):
+  min: int | None
+  max: int | None
+
+class ResourceFilterOptionsResponse(BaseModel):
+  themes: list[str]
+  media_types: list[str]
+  licenses: list[str]
+  age_range: ResourceAgeRangeBounds
